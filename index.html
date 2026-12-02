@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechPulse Korea (내집장만) — WordPress Rebuild Demo &amp; Digital Paper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Utility Bar -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <span>WordPress Rebuild Blueprint &middot; Hosted Ready for <strong>DreamHost (techpulsekorea.com)</strong></span>
+      <span>Lightweight Editorial Theme &middot; <strong>No County IDX Map</strong> &middot; Instant Email Alerts</span>
+    </div>
+  </div>
+
+  <!-- Masthead & Primary Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="masthead">
+        <div class="masthead-mark" aria-hidden="true">TP</div>
+        <div>
+          <div class="masthead-title">TECHPULSE KOREA <span class="kr-badge">내집장만</span></div>
+          <div class="masthead-sub">Weekly Digital Newspaper &middot; Editorial Columns &amp; Member Portal</div>
+        </div>
+      </div>
+
+      <nav class="main-nav" role="tablist" aria-label="Site Sections">
+        <button class="nav-btn active" data-view="home" role="tab" aria-selected="true">Home &amp; Digital Paper</button>
+        <button class="nav-btn" data-view="register" role="tab" aria-selected="false">Registration (Upload)</button>
+        <button class="nav-btn" data-view="subscribe" role="tab" aria-selected="false">Paper Subscription</button>
+        <button class="nav-btn" data-view="guides" role="tab" aria-selected="false">DreamHost &amp; WP Guides</button>
+      </nav>
+    </div>
+  </header>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ==================== VIEW 1: HOME & DIGITAL PAPER SLIDESHOW ==================== -->
+  <main id="view-home" class="view active">
+    <!-- Hero Digital Paper Slideshow -->
+    <section class="hero-band">
+      <div class="container">
+        <div class="hero-top">
+          <div>
+            <span class="eyebrow">DIGITAL NEWSPAPER ARCHIVE &middot; HOMEPAGE SLIDESHOW</span>
+            <h1>Weekly Digital Issues &mdash; Read Online</h1>
+            <p class="hero-sub">Interactive cover-flow slideshow for your weekly <strong>내집장만</strong> digital paper editions. Click any issue or use Next/Prev to browse, open the built-in spread reader, or upload a new weekly PDF directly from WordPress.</p>
+          </div>
+          <div class="slideshow-controls">
+            <button type="button" class="ctrl-btn" id="prevSlideBtn" aria-label="Previous issue">&lsaquo; Prev</button>
+            <button type="button" class="ctrl-btn" id="autoPlayBtn" aria-pressed="false">Auto-Play: Off</button>
+            <button type="button" class="ctrl-btn primary" id="nextSlideBtn" aria-label="Next issue">Next &rsaquo;</button>
+          </div>
+        </div>
+
+        <div class="carousel-stage">
+          <div id="slidesTrack" class="slides-track"></div>
+        </div>
+
+        <div class="carousel-footer">
+          <div id="slideDots" class="slide-dots"></div>
+          <div id="activeIssueInfo" class="active-issue-bar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clean Editorial Posting Columns (ZERO IDX Map) -->
+    <section class="columns-band">
+      <div class="container columns-grid">
+        <div class="columns-main">
+          <div class="section-head">
+            <div>
+              <h2>Editorial Posting Columns</h2>
+              <p class="muted-sm">Clean Gutenberg-managed article layout ready for your own published columns &mdash; zero IDX map clutter and zero generic filler.</p>
+            </div>
+            <div class="cat-pills" id="catPills">
+              <button type="button" class="cat-pill active" data-cat="all">All Columns</button>
+              <button type="button" class="cat-pill" data-cat="market">Market &amp; Housing / 부동산</button>
+              <button type="button" class="cat-pill" data-cat="business">Business &amp; Tax / 비즈니스</button>
+              <button type="button" class="cat-pill" data-cat="community">Community / 지역 소식</button>
+            </div>
+          </div>
+
+          <div id="columnsGrid" class="articles-grid"></div>
+        </div>
+
+        <aside class="sidebar">
+          <div class="side-card">
+            <h3>Latest Weekly Digital Issues</h3>
+            <p class="muted-xs">Click any edition below to launch the built-in Digital Paper Reader.</p>
+            <ul id="issueArchiveList" class="archive-list"></ul>
+          </div>
+
+          <div class="side-card dark-card">
+            <span class="side-tag">MEMBER ACTIONS</span>
+            <h3>Register or Subscribe</h3>
+            <p>Submit company &amp; individual files directly, or sign up for weekly digital &amp; print paper delivery.</p>
+            <div class="side-btns">
+              <button type="button" class="btn-solid-light" data-jump="register">Open Registration Page &rarr;</button>
+              <button type="button" class="btn-outline-light" data-jump="subscribe">Paper Subscription Page &rarr;</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== VIEW 2: REGISTRATION WITH FILE UPLOAD ==================== -->
+  <main id="view-register" class="view">
+    <div class="container page-pad">
+      <div class="page-intro">
+        <span class="eyebrow">REQUIREMENT #6 &middot; WPFORMS / FLUENT FORMS + DREAMHOST SMTP</span>
+        <h1>Company &amp; Individual Registration (With File Upload)</h1>
+        <p class="muted-sm">Simple registration page collecting Company Name, Individual Details, and document/artwork uploads &mdash; automatically emailing admin upon completion.</p>
+      </div>
+
+      <div class="two-col-form">
+        <form id="registerForm" class="form-card" novalidate>
+          <div class="form-grid-2">
+            <label>Company Name <span class="req">*</span>
+              <input type="text" id="regCompany" placeholder="e.g. Seoul Realty &amp; Homes LLC" required />
+            </label>
+            <label>Individual Full Name <span class="req">*</span>
+              <input type="text" id="regName" placeholder="e.g. Minjun Kim" required />
+            </label>
+            <label>Email Address <span class="req">*</span>
+              <input type="email" id="regEmail" placeholder="name@company.com" required />
+            </label>
+            <label>Phone Number
+              <input type="tel" id="regPhone" placeholder="(703) 555-0194" />
+            </label>
+          </div>
+
+          <label class="mt-12">Submission Category / Notes
+            <input type="text" id="regNotes" placeholder="e.g. Business directory listing + print ad PDF" />
+          </label>
+
+          <div class="upload-wrap mt-14">
+            <div class="upload-head">
+              <span class="label-strong">Attach Files (PDF, DOCX, JPG, PNG &middot; Max 25 MB)</span>
+              <button type="button" class="tiny-link" id="loadSampleFilesBtn">Load Sample Attachments</button>
+            </div>
+            <label class="dropzone" for="regFilesInput">
+              <input type="file" id="regFilesInput" multiple class="sr-only" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" />
+              <span class="dz-title">Click to browse or drop files here</span>
+              <span class="dz-sub">Supports multiple files &middot; Automatic format &amp; size validation</span>
+            </label>
+            <div id="regFileList" class="file-chips"></div>
+          </div>
+
+          <button type="submit" class="btn-primary-lg mt-16">Submit Registration &amp; Send Admin Email</button>
+        </form>
+
+        <div class="email-preview-card">
+          <div class="email-head">
+            <span class="status-pill" id="regEmailStatus">Automated Admin Email Preview</span>
+            <span class="muted-xs">Triggered via DreamHost SMTP on Submit</span>
+          </div>
+          <div id="regEmailBody" class="email-body"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== VIEW 3: PAPER SUBSCRIPTION ==================== -->
+  <main id="view-subscribe" class="view">
+    <div class="container page-pad">
+      <div class="page-intro">
+        <span class="eyebrow">REQUIREMENT #7 &middot; SUBSCRIPTION + EMAIL NOTIFICATION</span>
+        <h1>Weekly Paper Subscription Registration</h1>
+        <p class="muted-sm">Clean Company &amp; Individual signup for <strong>내집장만 / TechPulse Korea</strong> weekly editions with instant admin email confirmation.</p>
+      </div>
+
+      <div class="two-col-form">
+        <form id="subscribeForm" class="form-card" novalidate>
+          <div class="form-grid-2">
+            <label>Company Name <span class="req">*</span>
+              <input type="text" id="subCompany" placeholder="e.g. K-Town Mortgage Group" required />
+            </label>
+            <label>Individual Name <span class="req">*</span>
+              <input type="text" id="subName" placeholder="e.g. Jisoo Park" required />
+            </label>
+            <label>Email Address <span class="req">*</span>
+              <input type="email" id="subEmail" placeholder="jisoo@ktownmortgage.com" required />
+            </label>
+            <label>Edition Preference
+              <select id="subFormat">
+                <option value="Digital Edition (Weekly Email PDF Link)">Digital Edition (Weekly Email PDF Link)</option>
+                <option value="Print Newspaper Delivery">Print Newspaper Delivery</option>
+                <option value="Both Digital + Print Edition">Both Digital + Print Edition</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="mt-12">Mailing Address (For Print Delivery, Optional)
+            <input type="text" id="subAddress" placeholder="Suite / Street, City, State, ZIP" />
+          </label>
+
+          <button type="submit" class="btn-primary-lg mt-16">Complete Paper Subscription &amp; Notify Admin</button>
+        </form>
+
+        <div class="email-preview-card">
+          <div class="email-head">
+            <span class="status-pill" id="subEmailStatus">Automated Admin Email Preview</span>
+            <span class="muted-xs">Triggered via DreamHost SMTP on Submit</span>
+          </div>
+          <div id="subEmailBody" class="email-body"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== VIEW 4: DREAMHOST & WORDPRESS GUIDES ==================== -->
+  <main id="view-guides" class="view">
+    <div class="container page-pad">
+      <div class="page-intro">
+        <span class="eyebrow">REQUIREMENTS #2, #3, #4 &amp; #5 &middot; COMPLETE HAND-OFF HANDBOOK</span>
+        <h1>DreamHost WordPress Setup, @techpulsekorea.com Email &amp; Self-Editing Guide</h1>
+        <p class="muted-sm">Everything delivered alongside the live site so you own 100% admin access, custom domain email, and effortless weekly uploads.</p>
+      </div>
+
+      <div class="guides-grid">
+        <article class="guide-card">
+          <span class="guide-num">STEP 1 &amp; 2 · HOSTING &amp; WP ADMIN</span>
+          <h2>Full WordPress Install on DreamHost</h2>
+          <ol>
+            <li>Log into <strong>panel.dreamhost.com</strong> &rarr; <em>Websites &rarr; Manage Websites</em> &rarr; select <code>techpulsekorea.com</code>.</li>
+            <li>Enable free <strong>Let&rsquo;s Encrypt SSL (HTTPS)</strong> and run DreamHost&rsquo;s clean WordPress installer (PHP 8.2+).</li>
+            <li>Install lightweight theme (<strong>Kadence / Blocksy</strong>) + Carousel, Columns, &amp; WPForms (no AgentFire IDX map).</li>
+            <li>Receive <strong>full Administrator credentials</strong> (URL, Admin Username, Password &amp; SFTP/DB access) at handover.</li>
+          </ol>
+        </article>
+
+        <article class="guide-card highlight">
+          <span class="guide-num">REQUIREMENT #4 · CUSTOM DOMAIN EMAIL</span>
+          <h2>Create &amp; Use <code>@techpulsekorea.com</code> Email in DreamHost</h2>
+          <ol>
+            <li>In <strong>panel.dreamhost.com</strong>, open <strong>Mail &rarr; Manage Email</strong> and click <strong>Create New Email Address</strong>.</li>
+            <li>Choose <code>techpulsekorea.com</code>, enter mailbox (e.g. <code>info@</code> or <code>editor@techpulsekorea.com</code>), set a strong password &amp; save.</li>
+            <li>Check mail directly at <strong>webmail.dreamhost.com</strong>, or add to Gmail / Outlook / Apple Mail:
+              <div class="smtp-box">IMAP: <code>imap.dreamhost.com</code> (Port 993 SSL) &middot; SMTP: <code>smtp.dreamhost.com</code> (Port 465 SSL / 587 TLS)</div>
+            </li>
+            <li>Configure <strong>WP Mail SMTP</strong> in WordPress using your <code>@techpulsekorea.com</code> address so Registration &amp; Subscription alerts arrive reliably in your inbox.</li>
+          </ol>
+        </article>
+
+        <article class="guide-card full-width">
+          <span class="guide-num">REQUIREMENT #5 · ZERO-CODE MAINTENANCE</span>
+          <h2>Self-Editing &amp; Weekly Upload Guide (5 Minutes a Week)</h2>
+          <div class="howto-cols">
+            <div>
+              <h3>Upload a New Digital Paper Issue</h3>
+              <p>In WordPress Dashboard &rarr; <strong>Digital Papers &rarr; Add New Issue</strong>: upload the PDF file and cover image, type the Volume # (e.g. <code>VOL. 118</code>), and click <strong>Publish</strong>. It appears automatically at the front of the Homepage Slideshow.</p>
+            </div>
+            <div>
+              <h3>Publish &amp; Edit Posting Columns</h3>
+              <p>Open <strong>Posts &rarr; Add New</strong>, write or paste your real Korean/English article, choose the Column category (Market, Business, or Community), attach a featured image, and click <strong>Publish</strong>.</p>
+            </div>
+            <div>
+              <h3>View Registrations &amp; File Uploads</h3>
+              <p>Every Registration &amp; Paper Subscription emails you immediately with links to uploaded files, and is also safely archived inside <strong>WPForms &rarr; Entries</strong> for CSV export anytime.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <!-- Interactive Digital Newspaper Spread Reader Modal -->
+  <div id="readerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">DIGITAL NEWSPAPER VIEWER</span>
+          <h2 id="readerTitle">TechPulse Korea &middot; VOL. 117</h2>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="ctrl-btn" id="readerPrevBtn">&lsaquo; Prev Page</button>
+          <span id="readerPageLabel" class="muted-xs">Pages 1–2 / 24</span>
+          <button type="button" class="ctrl-btn" id="readerNextBtn">Next Page &rsaquo;</button>
+          <button type="button" class="close-btn" id="readerCloseBtn" aria-label="Close reader">&times;</button>
+        </div>
+      </div>
+      <div id="readerSpread" class="reader-spread"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>TechPulse Korea (내집장만)</strong> &middot; Proposed WordPress Rebuild on DreamHost (`techpulsekorea.com`)</div>
+      <div>Digital Newspaper Slideshow &middot; Posting Columns &middot; Registration Upload &middot; Paper Subscription</div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
